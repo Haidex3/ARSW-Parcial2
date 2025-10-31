@@ -49,14 +49,24 @@ public class OrdersAPIController {
 
     @Autowired
     private RestaurantOrderServicesStub restaurantOrderServicesStub;
-
     @GetMapping
-    public Map<String, Object> getAllOrders(){
-        Map<String, Object> orders = new HashMap<>();
-        for (int i=0; i< restaurantOrderServicesStub.getTablesWithOrders().size(); i++){
-            orders.put(("i" + i), restaurantOrderServicesStub.getTableOrder(i));
+    public List<Map<String, Object>> getAllOrders() throws OrderServicesException {
+        List<Map<String, Object>> response = new ArrayList<>();
+
+        Set<Integer> tableNumbers = restaurantOrderServices.getTablesWithOrders();
+
+        for (Integer tableNumber : tableNumbers) {
+            Order order = restaurantOrderServices.getTableOrder(tableNumber);
+
+            Map<String, Object> orderData = new HashMap<>();
+            orderData.put("tableNumber", order.getTableNumber());
+            orderData.put("items", order.getOrderedDishes());
+            orderData.put("total", restaurantOrderServices.calculateTableBill(tableNumber));
+
+            response.add(orderData);
         }
-        return orders;
+
+        return response;
     }
 
 
