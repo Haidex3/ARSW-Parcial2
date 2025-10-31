@@ -1,4 +1,4 @@
-package edu.eci.arsw.myrestaurant.services;
+package edu.eci.arsw.examples.myrestaurant.services;
 
 public class OrderServicesException extends Exception {
 

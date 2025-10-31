@@ -1,15 +1,17 @@
-package edu.eci.arsw.myrestaurant.services;
+package edu.eci.arsw.examples.myrestaurant.services;
 
 
-import edu.eci.arsw.myrestaurant.model.Order;
-import edu.eci.arsw.myrestaurant.model.RestaurantProduct;
-import edu.eci.arsw.myrestaurant.beans.BillCalculator;
-import edu.eci.arsw.myrestaurant.model.ProductType;
+import edu.eci.arsw.examples.myrestaurant.model.Order;
+import edu.eci.arsw.examples.myrestaurant.model.RestaurantProduct;
+import edu.eci.arsw.examples.myrestaurant.beans.BillCalculator;
+import edu.eci.arsw.examples.myrestaurant.model.ProductType;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.springframework.stereotype.Service;
 
+@Service
 public class RestaurantOrderServicesStub implements RestaurantOrderServices {
 
     
@@ -99,13 +101,13 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
         o.addDish("HOTDOG", 1);
         o.addDish("COKE", 4);
 
-        tableOrders.put(1, o);
+        tableOrders.put(0, o);
 
         Order o2 = new Order(3);
         o2.addDish("HAMBURGER", 2);
         o2.addDish("COKE", 2);
 
-        tableOrders.put(3, o2);
+        tableOrders.put(1, o2);
     }
 
 }

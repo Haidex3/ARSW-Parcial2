@@ -1,4 +1,4 @@
-package edu.eci.arsw.myrestaurant.model;
+package edu.eci.arsw.examples.myrestaurant.model;
 
 public class RestaurantProduct  {
 

@@ -1,8 +1,8 @@
-package edu.eci.arsw.myrestaurant.beans.impl;
+package edu.eci.arsw.examples.myrestaurant.beans.impl;
 
-import edu.eci.arsw.myrestaurant.model.Order;
-import edu.eci.arsw.myrestaurant.model.RestaurantProduct;
-import edu.eci.arsw.myrestaurant.beans.BillCalculator;
+import edu.eci.arsw.examples.myrestaurant.model.RestaurantProduct;
+import edu.eci.arsw.examples.myrestaurant.model.Order;
+import edu.eci.arsw.examples.myrestaurant.beans.BillCalculator;
 import java.util.Map;
 import org.springframework.stereotype.Service;
 

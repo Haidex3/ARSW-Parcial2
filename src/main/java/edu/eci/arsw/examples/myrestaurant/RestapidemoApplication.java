@@ -1,4 +1,4 @@
-package edu.eci.arsw.myrestaurant;
+package edu.eci.arsw.examples.myrestaurant;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,4 +9,5 @@ public class RestapidemoApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(RestapidemoApplication.class, args);
 	}
+
 }
