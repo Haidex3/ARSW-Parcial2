@@ -48,14 +48,15 @@ public class OrdersAPIController {
 
     private RestaurantOrderServicesStub restaurantOrderServicesStub;
 
-    @GetMapping
-    @PatchMapping("/orders")
+    public OrdersAPIController(RestaurantOrderServicesStub restaurantOrderServicesStub){
+        this.restaurantOrderServicesStub = new RestaurantOrderServicesStub();
+    }
+    @GetMapping ("/orders")
     public Map<String, Object> getAllOrders(){
         Map<String, Object> orders = new HashMap<>();
         for (int i=0; i< restaurantOrderServicesStub.getTablesWithOrders().size(); i++){
             orders.put(("i" + i), restaurantOrderServicesStub.getTableOrder(i));
         }
-
         return orders;
     }
 
