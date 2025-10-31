@@ -43,15 +43,14 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author hcadavid
  */
-@Controller
+@RestController
+@RequestMapping("/orders")
 public class OrdersAPIController {
 
+    @Autowired
     private RestaurantOrderServicesStub restaurantOrderServicesStub;
 
-    public OrdersAPIController(RestaurantOrderServicesStub restaurantOrderServicesStub){
-        this.restaurantOrderServicesStub = new RestaurantOrderServicesStub();
-    }
-    @GetMapping ("/orders")
+    @GetMapping
     public Map<String, Object> getAllOrders(){
         Map<String, Object> orders = new HashMap<>();
         for (int i=0; i< restaurantOrderServicesStub.getTablesWithOrders().size(); i++){
